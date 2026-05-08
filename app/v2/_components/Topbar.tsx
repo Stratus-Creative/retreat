@@ -4,7 +4,7 @@ export function Topbar() {
   return (
     <header style={{ background: 'var(--v2-forest)', color: 'var(--v2-cream)' }}>
       {/* Split nav + centered brand */}
-      <div className="grid grid-cols-3 items-center px-8 pt-5 pb-5">
+      <div className="grid grid-cols-3 items-center px-8 py-7">
         <nav className="flex gap-7 text-[11px] tracking-[0.15em] uppercase" style={{ color: 'rgba(253,250,243,0.85)' }}>
           <Link href="/v2" className="hover:underline" style={{ color: 'inherit' }}>Properties</Link>
           <Link href="/v2/about" className="hover:underline" style={{ color: 'inherit' }}>About Lora</Link>
