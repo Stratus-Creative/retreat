@@ -1,0 +1,29 @@
+/* Design tokens for the v2 redesign — scoped to the .v2-root element so they
+   never leak into the v1 site, which is mounted at sibling routes. */
+
+.v2-root {
+  --v2-cream: #fdfaf3;
+  --v2-cream-warm: #f5f0e8;
+  --v2-ink: #1a1209;
+  --v2-ink-mid: #4a3f32;
+  --v2-ink-light: #6b6356;
+  --v2-forest: #1f3a2a;
+  --v2-forest-deep: #0f2316;
+  --v2-forest-mid: #2d5a3d;
+  --v2-brass: #c8923a;
+  --v2-brass-light: #d4b87a;
+  --v2-line: #ebe2d2;
+
+  --v2-font-display: "Playfair Display", Georgia, serif;
+  --v2-font-body: "Inter", system-ui, sans-serif;
+
+  background: var(--v2-cream);
+  color: var(--v2-ink);
+  font-family: var(--v2-font-body);
+}
+
+/* Force react-day-picker to use brass on v2 too — same overrides as v1 */
+.v2-root .rdp-root {
+  --rdp-accent-color: #c8923a;
+  --rdp-accent-background-color: #fdf3e3;
+}
