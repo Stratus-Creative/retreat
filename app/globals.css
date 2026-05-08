@@ -1,26 +1,221 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --forest-dark: #0c1a0e;
+  --forest-mid: #1a3320;
+  --forest-light: #2d5a3d;
+  --sage: #4a7856;
+  --sage-light: #7aad8a;
+  --cream: #f8f4ec;
+  --warm-white: #fefcf8;
+  --gold: #c8923a;
+  --gold-light: #ddb060;
+  --stone: #8b7355;
+  --text-dark: #1a1209;
+  --text-mid: #4a3f32;
+  --text-light: #7a6e62;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  --font-playfair: "Playfair Display", serif;
+  --font-inter: "Inter", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--warm-white);
+  color: var(--text-dark);
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.serif { font-family: "Playfair Display", serif; }
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--gold);
+  color: white;
+  font-weight: 600;
+  padding: 0.875rem 2rem;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  font-size: 0.9375rem;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+.btn-primary:hover {
+  background: var(--gold-light);
+  box-shadow: 0 8px 24px rgba(200,146,58,0.35);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--gold);
+  font-weight: 600;
+  padding: 0.8125rem 1.875rem;
+  border-radius: 0.5rem;
+  border: 2px solid var(--gold);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+.btn-outline:hover { background: var(--gold); color: white; }
+
+.btn-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: white;
+  color: var(--forest-dark);
+  font-weight: 700;
+  padding: 0.875rem 2rem;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+.btn-white:hover {
+  background: var(--cream);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  transform: translateY(-1px);
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.section-label::before,
+.section-label::after {
+  content: '';
+  width: 2rem;
+  height: 1px;
+  background: var(--gold);
+}
+
+.property-card {
+  background: white;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.property-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.13);
+}
+
+.amenity-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  background: var(--cream);
+  color: var(--text-mid);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding: 0.375rem 0.75rem;
+  border-radius: 100px;
+}
+
+.review-card {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.75rem;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  border-left: 3px solid var(--gold);
+}
+
+.nav-glass {
+  background: rgba(12, 26, 14, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fade-up { animation: fadeUp 0.7s ease both; }
+.animate-fade-in { animation: fadeIn 0.5s ease both; }
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+
+.form-field {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 1.5px solid #d5cfc7;
+  border-radius: 0.5rem;
+  /* 16px minimum — prevents iOS Safari auto-zoom on focus */
+  font-size: 1rem;
+  color: var(--text-dark);
+  background: white;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-field:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(200,146,58,0.15);
+}
+.form-field::placeholder { color: #a89e92; }
+
+/* ─── react-day-picker brand overrides ─── */
+.rdp-root {
+  --rdp-accent-color: #c8923a;
+  --rdp-accent-background-color: #fdf3e3;
+  --rdp-day-height: 2.4rem;
+  --rdp-day-width: 2.4rem;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.875rem;
+}
+.rdp-day_button:hover:not([disabled]) {
+  background: #fdf3e3;
+  color: var(--text-dark);
+}
+.rdp-selected .rdp-day_button,
+.rdp-range_start .rdp-day_button,
+.rdp-range_end .rdp-day_button {
+  background: #c8923a !important;
+  color: white !important;
+  font-weight: 700;
+}
+.rdp-range_middle .rdp-day_button {
+  background: #fdf3e3 !important;
+  color: var(--text-dark) !important;
+}
+.rdp-today:not(.rdp-selected) .rdp-day_button {
+  color: #c8923a;
+  font-weight: 700;
+}
+.rdp-chevron { fill: #c8923a; }
+
+/* Force both months to sit side-by-side (react-day-picker v9 wraps by default) */
+.rdp-months {
+  flex-wrap: nowrap !important;
+  gap: 1.5rem;
 }
