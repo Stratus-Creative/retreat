@@ -18,7 +18,7 @@ export type PropertyCardData = {
 
 export function PropertyCard({ data }: { data: PropertyCardData }) {
   return (
-    <Link href={data.href} className="block group no-underline" style={{ color: 'inherit' }}>
+    <Link href={data.href} className="block group no-underline" style={{ color: 'inherit' }} data-v2-card>
       <div className="relative aspect-[4/5] overflow-hidden">
         <Image
           src={data.image}

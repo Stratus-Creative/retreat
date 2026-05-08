@@ -29,7 +29,7 @@ export default function V2AboutPage() {
       <Topbar />
 
       {/* HERO */}
-      <section className="relative min-h-[360px] sm:min-h-[480px]">
+      <section data-v2-hero className="relative min-h-[360px] sm:min-h-[480px]">
         <Image src="/images/shared/welcome.jpg" alt="Welcome to Chigoe Creek Retreat" fill sizes="100vw" priority className="object-cover" />
         <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(15,35,22,0.1) 0%, rgba(15,35,22,0.65) 100%)' }} />
         <div className="relative z-10 px-5 sm:px-8 py-20 sm:py-32 text-center max-w-[760px] mx-auto" style={{ color: 'var(--v2-cream)' }}>

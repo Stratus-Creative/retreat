@@ -103,7 +103,7 @@ export default function V2Home() {
       <Topbar />
 
       {/* HERO */}
-      <section className="relative min-h-[480px] sm:min-h-[600px]">
+      <section data-v2-hero className="relative min-h-[480px] sm:min-h-[600px]">
         <Image
           src="/images/estate/hero-featured.jpg"
           alt="The Estate at golden hour"

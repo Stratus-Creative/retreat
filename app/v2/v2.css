@@ -27,3 +27,62 @@
   --rdp-accent-color: #c8923a;
   --rdp-accent-background-color: #fdf3e3;
 }
+
+/* ─── Page transitions ───────────────────────────────────────────
+   Applied via <PageTransition> — re-keyed on pathname change so
+   each navigation runs the animation once. */
+@keyframes v2-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.v2-page-enter {
+  animation: v2-page-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Hero images get a slightly slower, settling fade-in after the layout
+   shifts in — feels more cinematic. Targets the Image elements that
+   Next.js renders within the v2 hero sections. */
+.v2-page-enter [data-v2-hero] img {
+  animation: v2-hero-zoom 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes v2-hero-zoom {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Card hover lift — applies to PropertyCard and the sister-property tiles */
+.v2-root [data-v2-card] {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.v2-root [data-v2-card]:hover {
+  transform: translateY(-4px);
+}
+
+/* Smooth in-page anchor scrolls (already on html via Tailwind, repeating
+   here so v2 routes get it even if v1 root layout changes) */
+.v2-root {
+  scroll-behavior: smooth;
+}
+
+/* Honor user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .v2-page-enter,
+  .v2-page-enter [data-v2-hero] img,
+  .v2-root [data-v2-card] {
+    animation: none !important;
+    transition: none !important;
+  }
+}

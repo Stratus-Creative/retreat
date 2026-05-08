@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './v2.css';
+import { PageTransition } from './_components/PageTransition';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://chigoecreek.com'),
@@ -49,5 +50,9 @@ export const metadata: Metadata = {
 };
 
 export default function V2Layout({ children }: { children: React.ReactNode }) {
-  return <div className="v2-root min-h-screen">{children}</div>;
+  return (
+    <div className="v2-root min-h-screen">
+      <PageTransition>{children}</PageTransition>
+    </div>
+  );
 }
