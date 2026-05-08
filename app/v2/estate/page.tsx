@@ -8,8 +8,13 @@ import { BookingCard } from '../_components/BookingCard';
 import { ReviewBlock } from '../_components/ReviewBlock';
 
 export const metadata: Metadata = {
-  title: 'The Estate — Chigoe Creek Retreat',
-  description: '6,270 sq ft luxury estate on six wooded acres, twenty minutes from Augusta National. Pool, saltwater spa, six bedrooms.',
+  title: 'The Estate — 6,270 sq ft Private Retreat',
+  description:
+    '6,270 sq ft luxury estate on six wooded acres, twenty minutes from Augusta National. Pool, saltwater spa, six bedrooms. Direct booking with Lora — 706-922-9958.',
+  alternates: { canonical: 'https://chigoecreek.com/v2/estate' },
+  openGraph: {
+    images: [{ url: '/images/estate/hero-featured.jpg', width: 1920, height: 1080, alt: 'The Estate at golden hour' }],
+  },
 };
 
 const ldJson = {
@@ -35,7 +40,7 @@ export default function EstatePage() {
       <Topbar />
 
       {/* Breadcrumb */}
-      <div className="px-8 py-3.5 text-[11px] tracking-[0.12em] uppercase border-b" style={{ background: 'var(--v2-cream)', borderColor: 'var(--v2-line)', color: 'var(--v2-ink-light)' }}>
+      <div className="px-5 sm:px-8 py-3.5 text-[11px] tracking-[0.12em] uppercase border-b" style={{ background: 'var(--v2-cream)', borderColor: 'var(--v2-line)', color: 'var(--v2-ink-light)' }}>
         <Link href="/v2" style={{ color: 'inherit' }}>Properties</Link>
         <span className="mx-3 opacity-40">/</span>
         <span style={{ color: 'var(--v2-ink)' }}>The Estate</span>
@@ -53,21 +58,21 @@ export default function EstatePage() {
       />
 
       {/* Property header */}
-      <section className="px-8 pt-12 pb-8" style={{ background: 'var(--v2-cream)' }}>
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-12 items-start">
+      <section className="px-5 sm:px-8 pt-8 sm:pt-12 pb-6 sm:pb-8" style={{ background: 'var(--v2-cream)' }}>
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-8 lg:gap-12 items-start">
           <div>
             <div className="flex gap-4 items-center text-[11px] tracking-[0.15em] uppercase mb-4" style={{ color: 'var(--v2-ink-light)' }}>
               <span className="px-3 py-1.5 text-[10px] font-bold" style={{ background: 'var(--v2-forest)', color: 'var(--v2-cream)' }}>Flagship</span>
               <span>— Property No. 01</span>
             </div>
-            <h1 className="text-[64px] leading-none mb-4 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
+            <h1 className="text-[36px] sm:text-[48px] lg:text-[64px] leading-none mb-4 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
               The <em style={{ color: 'var(--v2-forest)' }}>Estate.</em>
             </h1>
             <p className="text-sm mb-7" style={{ color: 'var(--v2-ink-mid)' }}>
               <span style={{ color: 'var(--v2-brass)' }}>◆</span> Appling, Georgia · 20 min to Augusta National South Gate
             </p>
 
-            <div className="grid grid-cols-5 max-w-[720px] py-5" style={{ borderTop: '1px solid var(--v2-ink)', borderBottom: '1px solid var(--v2-line)' }}>
+            <div className="grid grid-cols-3 sm:grid-cols-5 max-w-[720px] py-4 sm:py-5" style={{ borderTop: '1px solid var(--v2-ink)', borderBottom: '1px solid var(--v2-line)' }}>
               {[
                 { num: '6,270', lbl: 'Sq Ft' },
                 { num: '6', lbl: 'Bedrooms' },
@@ -76,7 +81,7 @@ export default function EstatePage() {
                 { num: '3', lbl: 'Min Nights' },
               ].map((s, i, arr) => (
                 <div key={s.lbl} className="text-center px-2" style={{ borderRight: i < arr.length - 1 ? '1px solid var(--v2-line)' : 'none' }}>
-                  <div className="text-[32px] leading-none font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>{s.num}</div>
+                  <div className="text-[22px] sm:text-[28px] lg:text-[32px] leading-none font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>{s.num}</div>
                   <div className="text-[10px] tracking-[0.15em] uppercase mt-1.5" style={{ color: 'var(--v2-ink-light)' }}>{s.lbl}</div>
                 </div>
               ))}
@@ -93,11 +98,11 @@ export default function EstatePage() {
       </section>
 
       {/* Description */}
-      <section className="py-20 px-8" style={{ background: 'var(--v2-cream)' }}>
+      <section className="py-14 sm:py-20 px-5 sm:px-8" style={{ background: 'var(--v2-cream)' }}>
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-12">
           <div>
             <div className="text-[10px] tracking-[0.25em] uppercase mb-4 font-semibold" style={{ color: 'var(--v2-ink-light)' }}>— The Property</div>
-            <h2 className="text-4xl leading-tight mb-7 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
+            <h2 className="text-3xl sm:text-4xl leading-tight mb-7 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
               A private retreat <em style={{ color: 'var(--v2-forest)' }}>on six acres.</em>
             </h2>
             <div className="space-y-5 text-[15px] leading-relaxed" style={{ color: 'var(--v2-ink-mid)' }}>
@@ -123,10 +128,10 @@ export default function EstatePage() {
       </section>
 
       {/* Amenities */}
-      <section className="py-20 px-8" style={{ background: 'var(--v2-cream-warm)' }}>
+      <section className="py-14 sm:py-20 px-5 sm:px-8" style={{ background: 'var(--v2-cream-warm)' }}>
         <div className="max-w-7xl mx-auto">
           <div className="text-[10px] tracking-[0.25em] uppercase mb-4 font-semibold" style={{ color: 'var(--v2-ink-light)' }}>— Amenities</div>
-          <h2 className="text-4xl mb-10 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
+          <h2 className="text-3xl sm:text-4xl mb-10 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
             Everything you&apos;d <em style={{ color: 'var(--v2-forest)' }}>expect, and more.</em>
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -148,11 +153,11 @@ export default function EstatePage() {
       </section>
 
       {/* Location */}
-      <section className="py-20 px-8" style={{ background: 'var(--v2-cream)' }}>
+      <section className="py-14 sm:py-20 px-5 sm:px-8" style={{ background: 'var(--v2-cream)' }}>
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
             <div className="text-[10px] tracking-[0.25em] uppercase mb-4 font-semibold" style={{ color: 'var(--v2-ink-light)' }}>— Location</div>
-            <h2 className="text-4xl mb-6 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
+            <h2 className="text-3xl sm:text-4xl mb-6 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
               Twenty minutes from <em style={{ color: 'var(--v2-forest)' }}>the South Gate.</em>
             </h2>
             <ul className="list-none p-0 m-0">
@@ -188,10 +193,10 @@ export default function EstatePage() {
       />
 
       {/* Sister properties */}
-      <section className="py-20 px-8" style={{ background: 'var(--v2-cream)' }}>
+      <section className="py-14 sm:py-20 px-5 sm:px-8" style={{ background: 'var(--v2-cream)' }}>
         <div className="max-w-7xl mx-auto">
           <div className="text-[10px] tracking-[0.25em] uppercase mb-4 font-semibold" style={{ color: 'var(--v2-ink-light)' }}>— Or Choose Another</div>
-          <h2 className="text-4xl mb-10 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
+          <h2 className="text-3xl sm:text-4xl mb-10 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
             Lora&apos;s <em style={{ color: 'var(--v2-forest)' }}>three other properties.</em>
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

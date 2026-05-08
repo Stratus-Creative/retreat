@@ -27,7 +27,7 @@ export function BookingCard({ propertySlug, priceLine, pricePer, priceMeta }: Pr
   return (
     <form
       onSubmit={handleSubmit}
-      className="p-7 sticky top-6"
+      className="p-6 sm:p-7 lg:sticky lg:top-6"
       style={{ background: 'var(--v2-cream)', border: '1px solid var(--v2-ink)', boxShadow: '0 8px 32px rgba(0,0,0,0.06)' }}
     >
       <div className="flex items-baseline gap-2 pb-4 mb-4" style={{ borderBottom: '1px solid var(--v2-line)' }}>
@@ -43,15 +43,15 @@ export function BookingCard({ propertySlug, priceLine, pricePer, priceMeta }: Pr
       <div className="grid grid-cols-2 gap-px mb-3.5" style={{ background: 'var(--v2-line)', border: '1px solid var(--v2-line)' }}>
         <label className="p-3" style={{ background: 'var(--v2-cream)' }}>
           <div className="text-[9px] tracking-[0.15em] uppercase" style={{ color: 'var(--v2-ink-light)' }}>Check-in</div>
-          <input type="date" value={checkin} onChange={e => setCheckin(e.target.value)} className="text-[13px] w-full bg-transparent outline-none mt-0.5" style={{ fontFamily: 'var(--v2-font-display)', color: 'var(--v2-ink)' }} />
+          <input type="date" value={checkin} onChange={e => setCheckin(e.target.value)} className="text-base w-full bg-transparent outline-none mt-0.5" style={{ fontFamily: 'var(--v2-font-display)', color: 'var(--v2-ink)' }} />
         </label>
         <label className="p-3" style={{ background: 'var(--v2-cream)' }}>
           <div className="text-[9px] tracking-[0.15em] uppercase" style={{ color: 'var(--v2-ink-light)' }}>Check-out</div>
-          <input type="date" value={checkout} onChange={e => setCheckout(e.target.value)} className="text-[13px] w-full bg-transparent outline-none mt-0.5" style={{ fontFamily: 'var(--v2-font-display)', color: 'var(--v2-ink)' }} />
+          <input type="date" value={checkout} onChange={e => setCheckout(e.target.value)} className="text-base w-full bg-transparent outline-none mt-0.5" style={{ fontFamily: 'var(--v2-font-display)', color: 'var(--v2-ink)' }} />
         </label>
         <label className="p-3 col-span-2" style={{ background: 'var(--v2-cream)' }}>
           <div className="text-[9px] tracking-[0.15em] uppercase" style={{ color: 'var(--v2-ink-light)' }}>Guests</div>
-          <input type="number" min={1} max={12} value={guests} onChange={e => setGuests(e.target.value)} className="text-[13px] w-full bg-transparent outline-none mt-0.5" style={{ fontFamily: 'var(--v2-font-display)', color: 'var(--v2-ink)' }} />
+          <input type="number" min={1} max={12} value={guests} onChange={e => setGuests(e.target.value)} className="text-base w-full bg-transparent outline-none mt-0.5" style={{ fontFamily: 'var(--v2-font-display)', color: 'var(--v2-ink)' }} />
         </label>
       </div>
 

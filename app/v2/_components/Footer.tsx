@@ -3,10 +3,10 @@ import Link from 'next/link';
 export function Footer() {
   return (
     <footer style={{ background: 'var(--v2-forest-deep)', color: 'rgba(253,250,243,0.65)' }}>
-      <div className="max-w-7xl mx-auto px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
-          <div>
-            <div style={{ fontFamily: 'var(--v2-font-display)', color: '#fdfaf3' }} className="text-[24px] mb-2">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-10 sm:py-12">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10">
+          <div className="col-span-2 md:col-span-1">
+            <div style={{ fontFamily: 'var(--v2-font-display)', color: '#fdfaf3' }} className="text-[22px] sm:text-[24px] mb-2">
               Chigoe Creek Retreat
             </div>
             <p className="text-xs leading-relaxed">

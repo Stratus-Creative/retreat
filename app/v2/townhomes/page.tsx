@@ -7,8 +7,36 @@ import { BookingCard } from '../_components/BookingCard';
 import { ReviewBlock } from '../_components/ReviewBlock';
 
 export const metadata: Metadata = {
-  title: 'Masters Townhomes — Chigoe Creek Retreat',
-  description: 'Two professionally decorated Masters townhomes in a gated community steps from the South Gate of Augusta National.',
+  title: 'Masters Townhomes — Steps from Augusta National',
+  description:
+    'Two Masters week townhomes in a gated community steps from the South Gate of Augusta National Golf Club. 1BR sleeps 2, 2BR sleeps 4. Direct booking with Lora — 706-922-9958.',
+  alternates: { canonical: 'https://chigoecreek.com/v2/townhomes' },
+  openGraph: {
+    images: [{ url: '/images/townhomes/hero-featured-2.jpg', width: 1920, height: 1080, alt: '2BR Masters Townhome' }],
+  },
+};
+
+const ldJson = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'VacationRental',
+      name: 'Chigoe Creek Retreat — 2BR Masters Townhome',
+      description: 'Stunning 1,100 sq ft townhome with 2 bedrooms and 1½ baths, in a gated community steps from the South Gate of Augusta National Golf Club.',
+      url: 'https://chigoecreek.com/v2/townhomes',
+      telephone: '+1-706-922-9958',
+      numberOfRooms: 2,
+      floorSize: { '@type': 'QuantitativeValue', value: 1100, unitCode: 'FTK' },
+    },
+    {
+      '@type': 'VacationRental',
+      name: 'Chigoe Creek Retreat — 1BR Masters Townhome',
+      description: 'Newly remodeled 1-bedroom, 1½-bath townhome in the same gated community as the 2BR. Perfect for a couple attending Masters week.',
+      url: 'https://chigoecreek.com/v2/townhomes',
+      telephone: '+1-706-922-9958',
+      numberOfRooms: 1,
+    },
+  ],
 };
 
 type UnitProps = {
@@ -51,7 +79,7 @@ const UNITS: UnitProps[] = [
 function UnitBlock({ unit }: { unit: UnitProps }) {
   return (
     <section
-      className="py-16 px-8 border-t"
+      className="py-12 sm:py-16 px-5 sm:px-8 border-t"
       style={{
         borderColor: 'var(--v2-line)',
         background: unit.bgTone === 'light' ? 'var(--v2-cream)' : 'var(--v2-cream-warm)',
@@ -66,11 +94,11 @@ function UnitBlock({ unit }: { unit: UnitProps }) {
             <span className="px-3 py-1.5 text-[10px] font-bold" style={{ background: 'var(--v2-forest)', color: 'var(--v2-cream)' }}>Masters</span>
             <span>— Property No. {unit.number}</span>
           </div>
-          <h2 className="text-[52px] leading-none mb-4 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
+          <h2 className="text-[32px] sm:text-[42px] lg:text-[52px] leading-none mb-4 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
             {unit.name} <em style={{ color: 'var(--v2-forest)' }}>{unit.nameAccent}</em>
           </h2>
           <p className="text-[15px] mb-6 leading-relaxed" style={{ color: 'var(--v2-ink-mid)' }}>{unit.description}</p>
-          <div className="grid grid-cols-4 max-w-[560px] py-5" style={{ borderTop: '1px solid var(--v2-ink)', borderBottom: '1px solid var(--v2-line)' }}>
+          <div className="grid grid-cols-2 sm:grid-cols-4 max-w-[560px] py-4 sm:py-5" style={{ borderTop: '1px solid var(--v2-ink)', borderBottom: '1px solid var(--v2-line)' }}>
             {[
               { num: unit.beds, lbl: 'Bedrooms' },
               { num: unit.baths, lbl: 'Bathrooms' },
@@ -78,7 +106,7 @@ function UnitBlock({ unit }: { unit: UnitProps }) {
               { num: unit.sqft, lbl: 'Sq Ft' },
             ].map((s, i, arr) => (
               <div key={s.lbl} className="text-center px-2" style={{ borderRight: i < arr.length - 1 ? '1px solid var(--v2-line)' : 'none' }}>
-                <div className="text-[28px] leading-none font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>{s.num}</div>
+                <div className="text-[20px] sm:text-[24px] lg:text-[28px] leading-none font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>{s.num}</div>
                 <div className="text-[10px] tracking-[0.15em] uppercase mt-1.5" style={{ color: 'var(--v2-ink-light)' }}>{s.lbl}</div>
               </div>
             ))}
@@ -100,14 +128,14 @@ export default function TownhomesPage() {
     <>
       <Topbar />
 
-      <div className="px-8 py-3.5 text-[11px] tracking-[0.12em] uppercase border-b" style={{ background: 'var(--v2-cream)', borderColor: 'var(--v2-line)', color: 'var(--v2-ink-light)' }}>
+      <div className="px-5 sm:px-8 py-3.5 text-[11px] tracking-[0.12em] uppercase border-b" style={{ background: 'var(--v2-cream)', borderColor: 'var(--v2-line)', color: 'var(--v2-ink-light)' }}>
         <Link href="/v2" style={{ color: 'inherit' }}>Properties</Link>
         <span className="mx-3 opacity-40">/</span>
         <span style={{ color: 'var(--v2-ink)' }}>Townhomes</span>
       </div>
 
       {/* Intro */}
-      <section className="py-20 px-8 text-center" style={{ background: 'var(--v2-cream)' }}>
+      <section className="py-14 sm:py-20 px-5 sm:px-8 text-center" style={{ background: 'var(--v2-cream)' }}>
         <div className="text-[10px] tracking-[0.25em] uppercase mb-4 font-semibold" style={{ color: 'var(--v2-ink-light)' }}>— Masters Townhomes</div>
         <h1 className="text-[60px] leading-none mb-5 font-normal max-w-[760px] mx-auto" style={{ fontFamily: 'var(--v2-font-display)' }}>
           Two Masters townhomes,<br /><em style={{ color: 'var(--v2-forest)' }}>at the South Gate.</em>
@@ -120,11 +148,11 @@ export default function TownhomesPage() {
       {UNITS.map(unit => <UnitBlock key={unit.slug} unit={unit} />)}
 
       {/* Shared location */}
-      <section className="py-20 px-8 border-t" style={{ borderColor: 'var(--v2-line)', background: 'var(--v2-cream)' }}>
+      <section className="py-14 sm:py-20 px-5 sm:px-8 border-t" style={{ borderColor: 'var(--v2-line)', background: 'var(--v2-cream)' }}>
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
             <div className="text-[10px] tracking-[0.25em] uppercase mb-4 font-semibold" style={{ color: 'var(--v2-ink-light)' }}>— Location</div>
-            <h2 className="text-4xl mb-6 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
+            <h2 className="text-3xl sm:text-4xl mb-6 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
               A five-minute walk to <em style={{ color: 'var(--v2-forest)' }}>the South Gate.</em>
             </h2>
             <ul className="list-none p-0 m-0">
@@ -159,10 +187,10 @@ export default function TownhomesPage() {
         ]}
       />
 
-      <section className="py-20 px-8" style={{ background: 'var(--v2-cream)' }}>
+      <section className="py-14 sm:py-20 px-5 sm:px-8" style={{ background: 'var(--v2-cream)' }}>
         <div className="max-w-7xl mx-auto">
           <div className="text-[10px] tracking-[0.25em] uppercase mb-4 font-semibold" style={{ color: 'var(--v2-ink-light)' }}>— Or Choose Another</div>
-          <h2 className="text-4xl mb-10 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
+          <h2 className="text-3xl sm:text-4xl mb-10 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
             Lora&apos;s <em style={{ color: 'var(--v2-forest)' }}>two larger properties.</em>
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
@@ -182,6 +210,7 @@ export default function TownhomesPage() {
       </section>
 
       <Footer />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ldJson) }} />
     </>
   );
 }

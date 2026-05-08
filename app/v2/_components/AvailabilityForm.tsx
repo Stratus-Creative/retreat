@@ -31,44 +31,44 @@ export function AvailabilityForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="grid grid-cols-1 md:grid-cols-[1.4fr_1fr_1fr_0.9fr_200px] border w-full max-w-[980px] mx-auto"
+      className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr_1fr_0.9fr_200px] border w-full max-w-[980px] mx-auto"
       style={{ background: 'var(--v2-cream)', borderColor: 'var(--v2-line)', boxShadow: '0 18px 48px rgba(0,0,0,0.18)' }}
     >
-      <label className="p-5 border-b md:border-b-0 md:border-r" style={{ borderColor: 'var(--v2-line)' }}>
+      <label className="p-5 border-b lg:border-b-0 lg:border-r" style={{ borderColor: 'var(--v2-line)' }}>
         <div className="text-[9px] tracking-[0.2em] uppercase mb-1.5" style={{ color: 'var(--v2-ink-light)' }}>Property</div>
         <select
           value={property}
           onChange={e => setProperty(e.target.value)}
-          className="text-sm w-full bg-transparent outline-none"
+          className="text-base w-full bg-transparent outline-none"
           style={{ fontFamily: 'var(--v2-font-display)', color: 'var(--v2-ink)' }}
         >
           {PROPERTY_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
         </select>
       </label>
 
-      <label className="p-5 border-b md:border-b-0 md:border-r" style={{ borderColor: 'var(--v2-line)' }}>
+      <label className="p-5 border-b lg:border-b-0 lg:border-r" style={{ borderColor: 'var(--v2-line)' }}>
         <div className="text-[9px] tracking-[0.2em] uppercase mb-1.5" style={{ color: 'var(--v2-ink-light)' }}>Check-in</div>
         <input
           type="date"
           value={checkin}
           onChange={e => setCheckin(e.target.value)}
-          className="text-sm w-full bg-transparent outline-none"
+          className="text-base w-full bg-transparent outline-none"
           style={{ fontFamily: 'var(--v2-font-display)', color: 'var(--v2-ink)' }}
         />
       </label>
 
-      <label className="p-5 border-b md:border-b-0 md:border-r" style={{ borderColor: 'var(--v2-line)' }}>
+      <label className="p-5 border-b lg:border-b-0 lg:border-r" style={{ borderColor: 'var(--v2-line)' }}>
         <div className="text-[9px] tracking-[0.2em] uppercase mb-1.5" style={{ color: 'var(--v2-ink-light)' }}>Check-out</div>
         <input
           type="date"
           value={checkout}
           onChange={e => setCheckout(e.target.value)}
-          className="text-sm w-full bg-transparent outline-none"
+          className="text-base w-full bg-transparent outline-none"
           style={{ fontFamily: 'var(--v2-font-display)', color: 'var(--v2-ink)' }}
         />
       </label>
 
-      <label className="p-5 border-b md:border-b-0 md:border-r" style={{ borderColor: 'var(--v2-line)' }}>
+      <label className="p-5 border-b lg:border-b-0 lg:border-r" style={{ borderColor: 'var(--v2-line)' }}>
         <div className="text-[9px] tracking-[0.2em] uppercase mb-1.5" style={{ color: 'var(--v2-ink-light)' }}>Guests</div>
         <input
           type="number"
@@ -76,7 +76,7 @@ export function AvailabilityForm() {
           max={12}
           value={guests}
           onChange={e => setGuests(e.target.value)}
-          className="text-sm w-full bg-transparent outline-none"
+          className="text-base w-full bg-transparent outline-none"
           style={{ fontFamily: 'var(--v2-font-display)', color: 'var(--v2-ink)' }}
         />
       </label>

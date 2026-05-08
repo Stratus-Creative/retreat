@@ -20,25 +20,25 @@ const REASONS: Reason[] = [
 
 export function WhyUs() {
   return (
-    <section className="py-24 px-8 text-center" style={{ background: 'var(--v2-cream-warm)' }}>
+    <section className="py-16 sm:py-24 px-5 sm:px-8 text-center" style={{ background: 'var(--v2-cream-warm)' }}>
       <div className="max-w-[1100px] mx-auto">
-        <div className="text-[10px] tracking-[0.25em] uppercase mb-4 font-semibold" style={{ color: 'var(--v2-ink-light)' }}>
+        <div className="text-[10px] tracking-[0.25em] uppercase mb-3 sm:mb-4 font-semibold" style={{ color: 'var(--v2-ink-light)' }}>
           — Why Chigoe Creek
         </div>
         <h2
-          className="text-4xl mb-14 font-normal tracking-[0.04em] uppercase leading-tight"
+          className="text-2xl sm:text-3xl lg:text-4xl mb-10 sm:mb-14 font-normal tracking-[0.04em] uppercase leading-tight"
           style={{ fontFamily: 'var(--v2-font-display)' }}
         >
           Owner-managed, since the beginning.
         </h2>
-        <div className="grid md:grid-cols-3 gap-12 text-left">
+        <div className="grid md:grid-cols-3 gap-10 md:gap-12 text-left">
           {REASONS.map(r => (
             <div key={r.num}>
-              <div className="flex items-start gap-3 mb-4">
-                <div className="text-[56px] leading-none font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
+              <div className="flex items-start gap-3 mb-3 sm:mb-4">
+                <div className="text-[44px] sm:text-[56px] leading-none font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
                   {r.num}<span className="italic">.</span>
                 </div>
-                <h3 className="text-[22px] leading-tight font-normal mt-2 max-w-[200px]" style={{ fontFamily: 'var(--v2-font-display)' }}>
+                <h3 className="text-[20px] sm:text-[22px] leading-tight font-normal mt-1.5 sm:mt-2 max-w-[200px]" style={{ fontFamily: 'var(--v2-font-display)' }}>
                   {r.title}
                 </h3>
               </div>

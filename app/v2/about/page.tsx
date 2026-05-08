@@ -7,8 +7,13 @@ import { PropertyCard, type PropertyCardData } from '../_components/PropertyCard
 import { TrustStrip } from '../_components/TrustStrip';
 
 export const metadata: Metadata = {
-  title: 'About Lora — Chigoe Creek Retreat',
-  description: 'Owner-managed since 2014. The story of Lora and the four properties.',
+  title: 'About Lora — Owner & Manager',
+  description:
+    'The story of Lora and the four properties at Chigoe Creek Retreat. Owner-managed since 2014, near Augusta National Golf Club.',
+  alternates: { canonical: 'https://chigoecreek.com/v2/about' },
+  openGraph: {
+    images: [{ url: '/images/shared/welcome.jpg', width: 1920, height: 1080, alt: 'Welcome to Chigoe Creek Retreat' }],
+  },
 };
 
 const PROPERTIES: PropertyCardData[] = [
@@ -24,12 +29,12 @@ export default function V2AboutPage() {
       <Topbar />
 
       {/* HERO */}
-      <section className="relative" style={{ minHeight: 480 }}>
+      <section className="relative min-h-[360px] sm:min-h-[480px]">
         <Image src="/images/shared/welcome.jpg" alt="Welcome to Chigoe Creek Retreat" fill sizes="100vw" priority className="object-cover" />
         <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(15,35,22,0.1) 0%, rgba(15,35,22,0.65) 100%)' }} />
-        <div className="relative z-10 px-8 py-32 text-center max-w-[760px] mx-auto" style={{ color: 'var(--v2-cream)' }}>
-          <div className="text-[10px] tracking-[0.35em] uppercase opacity-80 mb-5">— About</div>
-          <h1 className="text-[64px] leading-none mb-6 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
+        <div className="relative z-10 px-5 sm:px-8 py-20 sm:py-32 text-center max-w-[760px] mx-auto" style={{ color: 'var(--v2-cream)' }}>
+          <div className="text-[9px] sm:text-[10px] tracking-[0.25em] sm:tracking-[0.35em] uppercase opacity-80 mb-4 sm:mb-5">— About</div>
+          <h1 className="text-[36px] sm:text-[48px] lg:text-[64px] leading-tight sm:leading-none mb-5 sm:mb-6 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
             An owner-managed retreat,<br />
             <em style={{ color: 'var(--v2-brass-light)' }}>since 2014.</em>
           </h1>
@@ -37,7 +42,7 @@ export default function V2AboutPage() {
       </section>
 
       {/* LETTER FROM LORA */}
-      <section className="py-32 px-8" style={{ background: 'var(--v2-cream)' }}>
+      <section className="py-20 sm:py-32 px-5 sm:px-8" style={{ background: 'var(--v2-cream)' }}>
         <div className="max-w-[760px] mx-auto">
           <div className="text-[10px] tracking-[0.25em] uppercase mb-5 font-semibold text-center" style={{ color: 'var(--v2-ink-light)' }}>— A Letter from Lora</div>
           <div className="space-y-6 text-[17px] leading-relaxed" style={{ color: 'var(--v2-ink-mid)', fontFamily: 'var(--v2-font-display)' }}>
@@ -54,10 +59,10 @@ export default function V2AboutPage() {
       </section>
 
       {/* PROPERTIES GRID */}
-      <section className="py-20 px-8" style={{ background: 'var(--v2-cream-warm)' }}>
+      <section className="py-14 sm:py-20 px-5 sm:px-8" style={{ background: 'var(--v2-cream-warm)' }}>
         <div className="max-w-7xl mx-auto">
           <div className="text-[10px] tracking-[0.25em] uppercase mb-3 font-semibold text-center" style={{ color: 'var(--v2-ink-light)' }}>— The Four Properties</div>
-          <h2 className="text-4xl mb-10 text-center font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
+          <h2 className="text-3xl sm:text-4xl mb-10 text-center font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
             Four <em style={{ color: 'var(--v2-forest)' }}>distinct retreats.</em>
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -69,8 +74,8 @@ export default function V2AboutPage() {
       <TrustStrip />
 
       {/* CTA */}
-      <section className="py-20 px-8 text-center" style={{ background: 'var(--v2-cream)' }}>
-        <h2 className="text-4xl mb-5 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
+      <section className="py-14 sm:py-20 px-5 sm:px-8 text-center" style={{ background: 'var(--v2-cream)' }}>
+        <h2 className="text-3xl sm:text-4xl mb-5 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
           Ready to book <em style={{ color: 'var(--v2-forest)' }}>your stay?</em>
         </h2>
         <p className="mb-7" style={{ color: 'var(--v2-ink-mid)' }}>Call Lora directly, or send an inquiry.</p>

@@ -95,18 +95,18 @@ export default function ContactClient() {
   return (
     <>
       {/* Hero strip */}
-      <section className="py-16 px-8 text-center" style={{ background: 'var(--v2-forest)', color: 'var(--v2-cream)' }}>
+      <section className="py-12 sm:py-16 px-5 sm:px-8 text-center" style={{ background: 'var(--v2-forest)', color: 'var(--v2-cream)' }}>
         <div className="text-[10px] tracking-[0.25em] uppercase mb-3.5 font-semibold" style={{ color: 'var(--v2-brass-light)' }}>— Reserve</div>
-        <h1 className="text-5xl leading-none mb-4 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl leading-tight sm:leading-none mb-4 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
           Check availability.
         </h1>
-        <p className="text-[14px] opacity-80 max-w-[520px] mx-auto leading-relaxed">
+        <p className="text-[13px] sm:text-[14px] opacity-80 max-w-[520px] mx-auto leading-relaxed">
           Lora answers personally. Most inquiries get a response within a few hours.
         </p>
       </section>
 
       {/* Form */}
-      <section className="py-20 px-8" style={{ background: 'var(--v2-cream)' }}>
+      <section className="py-14 sm:py-20 px-5 sm:px-8" style={{ background: 'var(--v2-cream)' }}>
         {submitted ? (
           <div className="max-w-xl mx-auto p-12 text-center" style={{ background: 'var(--v2-cream-warm)' }}>
             <div className="text-5xl mb-4">✓</div>
@@ -114,7 +114,7 @@ export default function ContactClient() {
             <p style={{ color: 'var(--v2-ink-mid)' }}>Lora will be in touch shortly. Or call directly: <a href="tel:7069229958" style={{ color: 'var(--v2-forest)', fontFamily: 'var(--v2-font-display)' }}>706.922.9958</a>.</p>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="max-w-2xl mx-auto p-10" style={{ background: 'var(--v2-cream)', border: '1px solid var(--v2-line)' }}>
+          <form onSubmit={handleSubmit} className="max-w-2xl mx-auto p-6 sm:p-10" style={{ background: 'var(--v2-cream)', border: '1px solid var(--v2-line)' }}>
             <div className="grid sm:grid-cols-2 gap-5 mb-5">
               <label className="block">
                 <div className="text-[10px] tracking-[0.15em] uppercase mb-2 font-semibold" style={{ color: 'var(--v2-ink-light)' }}>Full Name *</div>

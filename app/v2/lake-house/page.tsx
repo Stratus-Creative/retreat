@@ -8,8 +8,13 @@ import { BookingCard } from '../_components/BookingCard';
 import { ReviewBlock } from '../_components/ReviewBlock';
 
 export const metadata: Metadata = {
-  title: 'The Lake House — Chigoe Creek Retreat',
-  description: 'Private waterfront home on Clarks Hill Lake with private dock, outdoor kitchen, and three secluded acres. Sleeps 8.',
+  title: 'The Lake House — Private Dock on Clarks Hill',
+  description:
+    'Private waterfront home on Clarks Hill Lake with private boat dock, outdoor kitchen, and three secluded acres. Sleeps 8. Direct booking — 706-922-9958.',
+  alternates: { canonical: 'https://chigoecreek.com/v2/lake-house' },
+  openGraph: {
+    images: [{ url: '/images/lake-house/hero-featured.jpg', width: 1920, height: 1080, alt: 'Lake House on Clarks Hill' }],
+  },
 };
 
 const ldJson = {
@@ -34,7 +39,7 @@ export default function LakeHousePage() {
     <>
       <Topbar />
 
-      <div className="px-8 py-3.5 text-[11px] tracking-[0.12em] uppercase border-b" style={{ background: 'var(--v2-cream)', borderColor: 'var(--v2-line)', color: 'var(--v2-ink-light)' }}>
+      <div className="px-5 sm:px-8 py-3.5 text-[11px] tracking-[0.12em] uppercase border-b" style={{ background: 'var(--v2-cream)', borderColor: 'var(--v2-line)', color: 'var(--v2-ink-light)' }}>
         <Link href="/v2" style={{ color: 'inherit' }}>Properties</Link>
         <span className="mx-3 opacity-40">/</span>
         <span style={{ color: 'var(--v2-ink)' }}>The Lake House</span>
@@ -51,21 +56,21 @@ export default function LakeHousePage() {
         ]}
       />
 
-      <section className="px-8 pt-12 pb-8" style={{ background: 'var(--v2-cream)' }}>
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-12 items-start">
+      <section className="px-5 sm:px-8 pt-8 sm:pt-12 pb-6 sm:pb-8" style={{ background: 'var(--v2-cream)' }}>
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-8 lg:gap-12 items-start">
           <div>
             <div className="flex gap-4 items-center text-[11px] tracking-[0.15em] uppercase mb-4" style={{ color: 'var(--v2-ink-light)' }}>
               <span className="px-3 py-1.5 text-[10px] font-bold" style={{ background: 'var(--v2-forest)', color: 'var(--v2-cream)' }}>Waterfront</span>
               <span>— Property No. 02</span>
             </div>
-            <h1 className="text-[64px] leading-none mb-4 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
+            <h1 className="text-[36px] sm:text-[48px] lg:text-[64px] leading-none mb-4 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
               The <em style={{ color: 'var(--v2-forest)' }}>Lake House.</em>
             </h1>
             <p className="text-sm mb-7" style={{ color: 'var(--v2-ink-mid)' }}>
               <span style={{ color: 'var(--v2-brass)' }}>◆</span> Appling, Georgia · Private dock on Clarks Hill Lake
             </p>
 
-            <div className="grid grid-cols-5 max-w-[720px] py-5" style={{ borderTop: '1px solid var(--v2-ink)', borderBottom: '1px solid var(--v2-line)' }}>
+            <div className="grid grid-cols-3 sm:grid-cols-5 max-w-[720px] py-4 sm:py-5" style={{ borderTop: '1px solid var(--v2-ink)', borderBottom: '1px solid var(--v2-line)' }}>
               {[
                 { num: '2,528', lbl: 'Sq Ft' },
                 { num: '4', lbl: 'Bedrooms' },
@@ -74,7 +79,7 @@ export default function LakeHousePage() {
                 { num: '2', lbl: 'Min Nights' },
               ].map((s, i, arr) => (
                 <div key={s.lbl} className="text-center px-2" style={{ borderRight: i < arr.length - 1 ? '1px solid var(--v2-line)' : 'none' }}>
-                  <div className="text-[32px] leading-none font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>{s.num}</div>
+                  <div className="text-[22px] sm:text-[28px] lg:text-[32px] leading-none font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>{s.num}</div>
                   <div className="text-[10px] tracking-[0.15em] uppercase mt-1.5" style={{ color: 'var(--v2-ink-light)' }}>{s.lbl}</div>
                 </div>
               ))}
@@ -90,11 +95,11 @@ export default function LakeHousePage() {
         </div>
       </section>
 
-      <section className="py-20 px-8" style={{ background: 'var(--v2-cream)' }}>
+      <section className="py-14 sm:py-20 px-5 sm:px-8" style={{ background: 'var(--v2-cream)' }}>
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-12">
           <div>
             <div className="text-[10px] tracking-[0.25em] uppercase mb-4 font-semibold" style={{ color: 'var(--v2-ink-light)' }}>— The Property</div>
-            <h2 className="text-4xl leading-tight mb-7 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
+            <h2 className="text-3xl sm:text-4xl leading-tight mb-7 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
               Your own slice of <em style={{ color: 'var(--v2-forest)' }}>Clarks Hill Lake.</em>
             </h2>
             <div className="space-y-5 text-[15px] leading-relaxed" style={{ color: 'var(--v2-ink-mid)' }}>
@@ -120,10 +125,10 @@ export default function LakeHousePage() {
         </div>
       </section>
 
-      <section className="py-20 px-8" style={{ background: 'var(--v2-cream-warm)' }}>
+      <section className="py-14 sm:py-20 px-5 sm:px-8" style={{ background: 'var(--v2-cream-warm)' }}>
         <div className="max-w-7xl mx-auto">
           <div className="text-[10px] tracking-[0.25em] uppercase mb-4 font-semibold" style={{ color: 'var(--v2-ink-light)' }}>— Amenities</div>
-          <h2 className="text-4xl mb-10 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
+          <h2 className="text-3xl sm:text-4xl mb-10 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
             Built for life <em style={{ color: 'var(--v2-forest)' }}>on the water.</em>
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -144,11 +149,11 @@ export default function LakeHousePage() {
         </div>
       </section>
 
-      <section className="py-20 px-8" style={{ background: 'var(--v2-cream)' }}>
+      <section className="py-14 sm:py-20 px-5 sm:px-8" style={{ background: 'var(--v2-cream)' }}>
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
             <div className="text-[10px] tracking-[0.25em] uppercase mb-4 font-semibold" style={{ color: 'var(--v2-ink-light)' }}>— Location</div>
-            <h2 className="text-4xl mb-6 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
+            <h2 className="text-3xl sm:text-4xl mb-6 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
               Twenty minutes from <em style={{ color: 'var(--v2-forest)' }}>downtown Augusta.</em>
             </h2>
             <ul className="list-none p-0 m-0">
@@ -182,10 +187,10 @@ export default function LakeHousePage() {
         ]}
       />
 
-      <section className="py-20 px-8" style={{ background: 'var(--v2-cream)' }}>
+      <section className="py-14 sm:py-20 px-5 sm:px-8" style={{ background: 'var(--v2-cream)' }}>
         <div className="max-w-7xl mx-auto">
           <div className="text-[10px] tracking-[0.25em] uppercase mb-4 font-semibold" style={{ color: 'var(--v2-ink-light)' }}>— Or Choose Another</div>
-          <h2 className="text-4xl mb-10 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
+          <h2 className="text-3xl sm:text-4xl mb-10 font-normal" style={{ fontFamily: 'var(--v2-font-display)' }}>
             Lora&apos;s <em style={{ color: 'var(--v2-forest)' }}>three other properties.</em>
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
